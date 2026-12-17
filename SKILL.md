@@ -120,7 +120,7 @@ Search with `/network/find-provider-locations`, then **filter the `locations` ar
 
 | Response | Meaning | What to do |
 | --- | --- | --- |
-| `upgrade_required: true` | A **plan** limit that UR Pro lifts: the free plan's 1 active proxy or 5 new proxies a minute (UR Pro: 1000 and 20 a minute), its concurrent client limit, or a Pro-only feature. The `message` says which. | Upgrade. Either tell the human, or pay for it yourself — see [Paying with x402](#paying-with-x402). Do **not** retry in a loop: the proxy cap holds until a proxy is removed, and the rate until the next minute. |
+| `upgrade_required: true` | A **plan** limit that UR Pro lifts: the free plan's 1 active proxy or 5 new proxies a minute (UR Pro: 20 active and 20 a minute; Pro (Founder) keeps 1,000 active), its concurrent client limit, or a Pro-only feature. The `message` says which. | Upgrade. Either tell the human, or pay for it yourself — see [Paying with x402](#paying-with-x402). Do **not** retry in a loop: the proxy cap holds until a proxy is removed, and the rate until the next minute. |
 | `client_limit_exceeded: true` **without** `upgrade_required` | A **hard cap** on provisioned clients. Upgrading does not lift it. | Release clients you are no longer using, then retry. |
 | `socks_proxy_url` empty / `wg_config` null, no error | SOCKS and WireGuard are **Pro-only** and were not issued. | Upgrade, or use the HTTPS proxy instead. Do not retry. |
 
