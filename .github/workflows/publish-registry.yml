@@ -1,4 +1,6 @@
-# Publishes server.json to the Official MCP Registry as io.github.urnetwork/registry.
+# Publishes server.json to the Official MCP Registry as io.github.urnetwork/mcp.
+# With deprecate_old set, it then marks every version of the earlier name,
+# io.github.urnetwork/registry, deprecated, pointing at the new one (owner 2026-12-18).
 #
 # The interactive `mcp-publisher login github` cannot read GitHub organization
 # roles, so it can't publish under io.github.urnetwork (2026-12-18, 403). GitHub
@@ -14,6 +16,11 @@ name: Publish to MCP Registry
 
 on:
   workflow_dispatch:
+    inputs:
+      deprecate_old:
+        description: "Also mark io.github.urnetwork/registry deprecated"
+        type: boolean
+        default: false
 
 jobs:
   publish:
@@ -55,3 +62,7 @@ jobs:
 
       - name: Publish
         run: ./mcp-publisher publish server.json
+
+      - name: Deprecate the earlier name
+        if: ${{ inputs.deprecate_old }}
+        run: ./mcp-publisher status --status deprecated --all-versions --message "Moved to io.github.urnetwork/mcp" io.github.urnetwork/registry
