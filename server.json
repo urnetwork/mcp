@@ -1,12 +1,12 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.urnetwork/registry",
+  "name": "io.github.urnetwork/mcp",
   "title": "URnetwork",
   "description": "Web fetch by location. URnetwork's server reads each page and its cookies. Fetch ends at Bot launch.",
   "version": "2026.12.17",
   "websiteUrl": "https://ur.io/agents",
   "repository": {
-    "url": "https://github.com/urnetwork/skill",
+    "url": "https://github.com/urnetwork/mcp",
     "source": "github"
   },
   "icons": [
