@@ -17,6 +17,10 @@ name: Publish to MCP Registry
 on:
   workflow_dispatch:
     inputs:
+      publish:
+        description: "Publish server.json"
+        type: boolean
+        default: true
       deprecate_old:
         description: "Also mark io.github.urnetwork/registry deprecated"
         type: boolean
@@ -61,8 +65,10 @@ jobs:
         run: ./mcp-publisher login github-oidc
 
       - name: Publish
+        if: ${{ inputs.publish }}
         run: ./mcp-publisher publish server.json
 
       - name: Deprecate the earlier name
         if: ${{ inputs.deprecate_old }}
-        run: ./mcp-publisher status --status deprecated --all-versions --message "Moved to io.github.urnetwork/mcp" io.github.urnetwork/registry
+        # status asks "Continue? [y/N]" before it changes the versions it lists
+        run: printf 'y\n' | ./mcp-publisher status --status deprecated --all-versions --message "Moved to io.github.urnetwork/mcp" io.github.urnetwork/registry
