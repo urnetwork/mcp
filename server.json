@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.urnetwork/registry",
   "title": "URnetwork",
-  "description": "Web fetch by location. URnetwork's server reads each page and its cookies. Removed at Bot launch.",
-  "version": "2026.11.28",
+  "description": "Web fetch by location. URnetwork's server reads each page and its cookies. Fetch ends at Bot launch.",
+  "version": "2026.12.17",
   "websiteUrl": "https://ur.io/agents",
   "repository": {
     "url": "https://github.com/urnetwork/skill",
