@@ -6,6 +6,7 @@
   "homepage": "https://ur.io/agents",
   "repository": "https://github.com/urnetwork/mcp",
   "license": "MPL-2.0",
+  "privacyPolicyUrl": "https://ur.io/privacy",
   "keywords": ["mcp", "proxy", "privacy", "vpn", "web-fetch"],
   "mcpServers": "./.mcp.json"
 }
