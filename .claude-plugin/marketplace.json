@@ -1,0 +1,20 @@
+{
+  "name": "urnetwork",
+  "owner": {
+    "name": "URnetwork",
+    "email": "support@ur.io",
+    "url": "https://ur.io"
+  },
+  "metadata": {
+    "description": "URnetwork's plugin: its remote MCP server, https://mcp.bringyour.com, and the agent skill."
+  },
+  "plugins": [
+    {
+      "name": "urnetwork",
+      "source": "./",
+      "description": "Web fetch by location on URnetwork. The fetch tool runs on URnetwork's MCP server, which loads each page through an exit in the place you choose and reads the page and its cookies; the cookies carry logins across calls. The fetch tool will be removed when URnetwork's Bot launches.",
+      "category": "web",
+      "homepage": "https://ur.io/agents"
+    }
+  ]
+}
