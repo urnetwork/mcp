@@ -92,7 +92,7 @@ Prefer HTTPS unless you specifically need UDP/raw sockets (SOCKS) or full system
 
 ## Select a location
 
-Locations are always selected with a **`connect_location_id`**. There is no `country_code` field on `initial_device_state` — passing one is silently ignored and you will get a proxy in the wrong place.
+For a whole country, set `country_code` on `initial_device_state`, for example `{"country_code": "de"}`. For a region, a city or a saved location, use `connect_location_id`.
 
 `connect_location_id` takes exactly one of:
 
